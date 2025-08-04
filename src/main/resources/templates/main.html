@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>メイン</title>
+    <link rel="stylesheet" th:href="@{/navbar.css}">
+</head>
+<body>
+<div class="navbar">
+    <a th:href="@{/main}">メインページ</a>
+    <a th:if="${session.loginUser != null}" th:href="@{/list}">一覧</a>
+
+    <div>
+        <a th:if="${session.loginUser == null}" th:href="@{/login}">ログイン</a>
+        <a th:if="${session.loginUser != null}" th:href="@{/logout}">ログアウト</a>
+    </div>
+</div>
+<div style="text-align: center">
+    <h2 th:if="${session.loginUser != null}">ようこそ、<span th:text="${username}"></span>さん。歓迎します。</h2>
+    <h2 th:if="${session.loginUser == null}">ログイン情報が異なります</h2>
+</div>
+</body>
+</html>

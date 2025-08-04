@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>detailPage</title>
+  <link rel="stylesheet" th:href="@{/navbar.css}">
+</head>
+<body>
+<div class="navbar">
+  <a th:href="@{/main}">メインページ</a>
+  <a th:if="${session.loginUser != null}" th:href="@{/list}">一覧</a>
+
+  <div>
+    <a th:if="${session.loginUser == null}" th:href="@{/login}">ログイン</a>
+    <a th:if="${session.loginUser != null}" th:href="@{/logout}">ログアウト</a>
+  </div>
+</div>
+
+<div>
+  <form method="post" th:action="@{/add}">
+    <div>
+      <label>タイトル:</label>
+      <text th:text="${post.name}"></text>
+    </div>
+    <div>
+      <label for="description">内容:</label>
+      <textarea name="description" id="description" th:text="${post.description}"></textarea>
+    </div>
+    <div>
+      <a th:href="@{/post/delete/{id}(id=${post.getId()})}" onclick="return confirm('本当に削除しますか')">削除</a>
+      <a th:href="@{/add(id=${post.id})}">修正</a>
+    </div>
+  </form>
+</div>
+</body>
+</html>

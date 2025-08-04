@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ログイン</title>
+</head>
+<body>
+<div>
+  <h2>ログイン</h2>
+  <form method="post" th:action="@{/login}">
+      <div th:if="${errorMsg}">
+          <p id="checkLogin" th:text="${errorMsg}"></p>
+      </div>
+      <div>
+          <label for="username">ID:</label>
+          <input type="text" name="username" id="username">
+      </div>
+      <div>
+          <label for="password">password:</label>
+          <input type="password" name="password" id="password">
+      </div>
+      <div>
+          <button type="submit" id="loginButton">ログイン</button>
+          <a th:href="@{/register}">新規登録</a>
+      </div>
+  </form>
+</div>
+
+<script>
+    function checkLogin() {
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const message =document.getElementById("checkLogin");
+
+        if (username === ""||password === "") {
+            message.textContent = "IDまたはPasswordを入力してください";
+        } else {
+            message.textContent = "";
+        }
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("username").addEventListener("input", checkLogin);
+        document.getElementById("password").addEventListener("input", checkLogin);
+    })
+</script>
+</body>
+</html>

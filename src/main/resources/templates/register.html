@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+</head>
+<body>
+<h2>新規登録</h2>
+<form method="post" th:action="@{/register}">
+  <div>
+    <label for="username">ID:</label>
+    <input type="text" name="username" id="username">
+  </div>
+  <div>
+    <label for="password">Password:</label>
+    <input type="password" name="password" id="password">
+  </div>
+  <div>
+    <label for="confirmPassword">Password確認:</label>
+    <input type="password" name="confirmPassword" id="confirmPassword">
+  </div>
+  <div>
+    <p id="errorMsg"></p>
+  </div>
+  <div>
+    <a th:href="@{/login}">戻る</a>
+    <button type="submit" id="registerButton">会員登録</button>
+  </div>
+
+</form>
+
+<script>
+  function checkRegister() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const confirmPassword = document.getElementById("confirmPassword").value.trim();
+    const message =document.getElementById("errorMsg");
+
+    if (username === ""||password === ""||confirmPassword === "") {
+      message.textContent = "IDまたはPasswordを入力してください";
+    } else {
+      message.textContent = "";
+    }
+  }
+
+  function passwordMatch() {
+    const password = document.getElementById("password").value.trim();
+    const confirmPassword = document.getElementById("confirmPassword").value.trim();
+    const message = document.getElementById("errorMsg");
+
+    if (confirmPassword === "") {
+      message.textContent = "";
+      return
+    }
+    if (password !== confirmPassword) {
+      message.textContent = "Passwordが一致しません";
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("username").addEventListener("input", checkRegister);
+    document.getElementById("password").addEventListener("input", checkRegister);
+    document.getElementById("confirmPassword").addEventListener("input", checkRegister);
+    document.getElementById("confirmPassword").addEventListener("input", passwordMatch);
+  })
+</script>
+</body>
+</html>

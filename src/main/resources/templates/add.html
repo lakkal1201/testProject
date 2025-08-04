@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">detailPage</title>
+  <link rel="stylesheet" th:href="@{/navbar.css}">
+</head>
+<body>
+<div class="navbar">
+  <a th:href="@{/main}">メインページ</a>
+  <a th:if="${session.loginUser != null}" th:href="@{/list}">一覧</a>
+
+  <div>
+    <a th:if="${session.loginUser == null}" th:href="@{/login}">ログイン</a>
+    <a th:if="${session.loginUser != null}" th:href="@{/logout}">ログアウト</a>
+  </div>
+</div>
+
+<div>
+  <form method="post" th:action="@{/post/{mode}(mode=${mode})}" onsubmit="return checkSave()">
+    <input type="hidden" name="postId" th:value="${post.id}">
+    <div>
+      <label for="name">タイトル</label>
+      <input type="text" name="name" id="name" th:value="${post.name}">
+    </div>
+    <div>
+      <label for="description">内容:</label>
+      <textarea name="description" id="description" th:text="${post.description}"></textarea>
+    </div>
+    <div>
+      <a th:href="@{/list}">戻る</a>
+      <button type="submit" id="saveButton">保存</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  //入力チェック
+  function checkSave() {
+    const name = document.getElementById("name").value.trim();
+    const description = document.getElementById("description").value.trim();
+
+    if (name === "" || description === "") {
+      alert("タイトルまたは内容を入力してください");
+      return false;
+    }
+    return true;
+  }
+</script>
+</body>
+</html>
